@@ -1,0 +1,146 @@
+{
+  "pom.xml": {
+    "mtime": 1797053709.8761303,
+    "seen": 1797756711.490366,
+    "ast_hash": "bdc4d6d5efb634f5446ece6968e009b6",
+    "semantic_hash": "bdc4d6d5efb634f5446ece6968e009b6"
+  },
+  "src/main/java/Module1/GraphModuleMain.java": {
+    "mtime": 1797053666.8911605,
+    "seen": 1797756711.4903789,
+    "ast_hash": "283ccc2f6ccf4c74ac4a2820ec72b6de",
+    "semantic_hash": "283ccc2f6ccf4c74ac4a2820ec72b6de"
+  },
+  "src/main/java/Module2/TestInput.java": {
+    "mtime": 1797053666.8932986,
+    "seen": 1797756711.4903853,
+    "ast_hash": "c35f2d8f5fc7918cc8795811b96f2fb5",
+    "semantic_hash": "c35f2d8f5fc7918cc8795811b96f2fb5"
+  },
+  "src/main/java/Module3/BinarySearchTree.java": {
+    "mtime": 1797053666.894301,
+    "seen": 1797756711.4903903,
+    "ast_hash": "17d16ecdb128b17f7579e592f0d321f7",
+    "semantic_hash": "17d16ecdb128b17f7579e592f0d321f7"
+  },
+  "src/main/java/Module3/PerformanceAnalyzer.java": {
+    "mtime": 1797053666.8953035,
+    "seen": 1797756711.4903948,
+    "ast_hash": "3764ab19c656f3e498ecc165feb7a6a4",
+    "semantic_hash": "3764ab19c656f3e498ecc165feb7a6a4"
+  },
+  "src/main/java/org/example/Main.java": {
+    "mtime": 1797053666.8901215,
+    "seen": 1797756711.4903986,
+    "ast_hash": "b61be4799ace683281236dc935ccb37c",
+    "semantic_hash": "b61be4799ace683281236dc935ccb37c"
+  },
+  "src/main/java/org/example/algorithms/graph/CityGraph.java": {
+    "mtime": 1797053574.0161307,
+    "seen": 1797756711.4904037,
+    "ast_hash": "93bfa9544c41f1c407c7ebf4d233ebd4",
+    "semantic_hash": "93bfa9544c41f1c407c7ebf4d233ebd4"
+  },
+  "src/main/java/org/example/algorithms/searching/Searches.java": {
+    "mtime": 1797053478.7975466,
+    "seen": 1797756711.4904075,
+    "ast_hash": "595e0df81ed942dbd249250190b94249",
+    "semantic_hash": "595e0df81ed942dbd249250190b94249"
+  },
+  "src/main/java/org/example/algorithms/sorting/SortAlgorithm.java": {
+    "mtime": 1797053709.8830857,
+    "seen": 1797756711.4904115,
+    "ast_hash": "091a2d2fff1d0f64b2422904425c0aa5",
+    "semantic_hash": "091a2d2fff1d0f64b2422904425c0aa5"
+  },
+  "src/main/java/org/example/core/Console.java": {
+    "mtime": 1797053478.7941246,
+    "seen": 1797756711.4904156,
+    "ast_hash": "c49c8ea85a961f37359d45ad4822871d",
+    "semantic_hash": "c49c8ea85a961f37359d45ad4822871d"
+  },
+  "src/main/java/org/example/core/Dataset.java": {
+    "mtime": 1797053513.2988286,
+    "seen": 1797756711.4904191,
+    "ast_hash": "20a472d6617b766a08df913829d7c637",
+    "semantic_hash": "20a472d6617b766a08df913829d7c637"
+  },
+  "src/main/java/org/example/core/Display.java": {
+    "mtime": 1797053478.7951298,
+    "seen": 1797756711.4904234,
+    "ast_hash": "db25c9a0a53c9860397969456409d67d",
+    "semantic_hash": "db25c9a0a53c9860397969456409d67d"
+  },
+  "src/main/java/org/example/core/Measurements.java": {
+    "mtime": 1797053513.2998314,
+    "seen": 1797756711.490428,
+    "ast_hash": "180de087c71e347b361ea0400de09b66",
+    "semantic_hash": "180de087c71e347b361ea0400de09b66"
+  },
+  "src/main/java/org/example/module1/RoutePlanner.java": {
+    "mtime": 1797053574.0161307,
+    "seen": 1797756711.4904318,
+    "ast_hash": "7f28140c9ce35f40f9c59a2e3ae0684d",
+    "semantic_hash": "7f28140c9ce35f40f9c59a2e3ae0684d"
+  },
+  "src/main/java/org/example/module2/DataSorter.java": {
+    "mtime": 1797053709.8851569,
+    "seen": 1797756711.4904356,
+    "ast_hash": "c89ce7f98f6d2d68f11b7128c76b26fe",
+    "semantic_hash": "c89ce7f98f6d2d68f11b7128c76b26fe"
+  },
+  "src/main/java/org/example/module3/PerformanceAnalyzer.java": {
+    "mtime": 1797053709.8871686,
+    "seen": 1797756711.4904394,
+    "ast_hash": "2b6d5e04b6096a12495180a9e3096bdc",
+    "semantic_hash": "2b6d5e04b6096a12495180a9e3096bdc"
+  },
+  "src/main/java/org/example/module3/TreeDemo.java": {
+    "mtime": 1797053709.88076,
+    "seen": 1797756711.490443,
+    "ast_hash": "3ba830721f52d8c5bc47982af9b43c1f",
+    "semantic_hash": "3ba830721f52d8c5bc47982af9b43c1f"
+  },
+  "src/main/java/org/example/structures/BinarySearchTree.java": {
+    "mtime": 1797053709.88076,
+    "seen": 1797756711.4904466,
+    "ast_hash": "2d200a80f7ad8c1ade867cb67fa7cf6c",
+    "semantic_hash": "2d200a80f7ad8c1ade867cb67fa7cf6c"
+  },
+  "src/test/java/org/example/MainTest.java": {
+    "mtime": 1797053792.6554515,
+    "seen": 1797756711.4904501,
+    "ast_hash": "06f2c79b12346598f8b4254845954a5c",
+    "semantic_hash": "06f2c79b12346598f8b4254845954a5c"
+  },
+  "src/test/java/org/example/algorithms/graph/CityGraphTest.java": {
+    "mtime": 1797053792.6465275,
+    "seen": 1797756711.490454,
+    "ast_hash": "a0410445d7ddfefeca86d83958c9ed50",
+    "semantic_hash": "a0410445d7ddfefeca86d83958c9ed50"
+  },
+  "src/test/java/org/example/algorithms/searching/SearchesTest.java": {
+    "mtime": 1797053792.648599,
+    "seen": 1797756711.490458,
+    "ast_hash": "16cae279cc6cdf585c76e31f2345d0f4",
+    "semantic_hash": "16cae279cc6cdf585c76e31f2345d0f4"
+  },
+  "src/test/java/org/example/algorithms/sorting/SortAlgorithmTest.java": {
+    "mtime": 1797053792.648599,
+    "seen": 1797756711.4904625,
+    "ast_hash": "6abec74a517105742d7187d9d0a845a9",
+    "semantic_hash": "6abec74a517105742d7187d9d0a845a9"
+  },
+  "src/test/java/org/example/core/MeasurementsTest.java": {
+    "mtime": 1797053792.6533768,
+    "seen": 1797756711.4904675,
+    "ast_hash": "fbaf23363209e37b87edd680146d029e",
+    "semantic_hash": "fbaf23363209e37b87edd680146d029e"
+  },
+  "src/test/java/org/example/structures/BinarySearchTreeTest.java": {
+    "mtime": 1797053792.648599,
+    "seen": 1797756711.4904714,
+    "ast_hash": "fdc21ebcf92bd63991ae2c9710aa3197",
+    "semantic_hash": "fdc21ebcf92bd63991ae2c9710aa3197"
+  }
+}
