@@ -32,8 +32,65 @@ public final class CityGraph {
         return true;
     }
 
+    public boolean removeLocation(String name) {
+        String key = key(name);
+        Location location = locations.remove(key);
+        if (location == null) {
+            return false;
+        }
+        for (String neighbor : location.roads.keySet()) {
+            locations.get(neighbor).roads.remove(key);
+        }
+        roadCount -= location.roads.size();
+        alphabetical.remove(key);
+        return true;
+    }
+
+    public boolean addRoad(String first, String second, int weight) {
+        String from = requireLocation(first);
+        String to = requireLocation(second);
+        if (from.equals(to)) {
+            throw new IllegalArgumentException("A road needs two different locations.");
+        }
+        if (weight < 1) {
+            throw new IllegalArgumentException("Road weight must be positive.");
+        }
+        if (locations.get(from).roads.putIfAbsent(to, weight) != null) {
+            return false;
+        }
+        locations.get(to).roads.put(from, weight);
+        roadCount++;
+        return true;
+    }
+
+    public boolean removeRoad(String first, String second) {
+        String from = requireLocation(first);
+        String to = requireLocation(second);
+        if (locations.get(from).roads.remove(to) == null) {
+            return false;
+        }
+        locations.get(to).roads.remove(from);
+        roadCount--;
+        return true;
+    }
+
+    public int roadCount() {
+        return roadCount;
+    }
+
     public List<String> alphabeticalLocations() {
         return displayNames(alphabetical.inOrder());
+    }
+
+    public Map<String, List<Road>> connections() {
+        Map<String, List<Road>> snapshot = new LinkedHashMap<>();
+        for (Location location : locations.values()) {
+            List<Road> roads = location.roads.entrySet().stream()
+                    .map(edge -> new Road(locations.get(edge.getKey()).name, edge.getValue()))
+                    .toList();
+            snapshot.put(location.name, roads);
+        }
+        return Collections.unmodifiableMap(snapshot);
     }
 
     private List<String> displayNames(Iterable<String> keys) {
