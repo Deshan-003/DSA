@@ -58,6 +58,48 @@ public final class BinarySearchTree<T extends Comparable<? super T>> {
         return size;
     }
 
+    public List<T> inOrder() {
+        return traverse(Order.IN);
+    }
+
+    public T[] toArray(IntFunction<T[]> arrayFactory) {
+        return inOrder().toArray(arrayFactory);
+    }
+
+    private List<T> traverse(Order order) {
+        List<T> result = new ArrayList<>(size);
+        if (root == null) {
+            return result;
+        }
+
+        // Each frame marks one of the three positions where a recursive walk can visit a node.
+        Deque<Frame<T>> stack = new ArrayDeque<>();
+        stack.push(new Frame<>(root, Order.PRE));
+        while (!stack.isEmpty()) {
+            Frame<T> frame = stack.pop();
+            Node<T> node = frame.node();
+            if (frame.position() == order) {
+                result.add(node.value);
+            }
+            switch (frame.position()) {
+                case PRE -> {
+                    stack.push(new Frame<>(node, Order.IN));
+                    if (node.left != null) {
+                        stack.push(new Frame<>(node.left, Order.PRE));
+                    }
+                }
+                case IN -> {
+                    stack.push(new Frame<>(node, Order.POST));
+                    if (node.right != null) {
+                        stack.push(new Frame<>(node.right, Order.PRE));
+                    }
+                }
+                case POST -> { }
+            }
+        }
+        return result;
+    }
+
     private enum Order { PRE, IN, POST }
 
     private record Frame<T>(Node<T> node, Order position) {}
