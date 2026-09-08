@@ -93,6 +93,30 @@ public final class CityGraph {
         return Collections.unmodifiableMap(snapshot);
     }
 
+    public List<String> breadthFirst(String start) {
+        return displayNames(breadthFirstParents(requireLocation(start), null).keySet());
+    }
+
+    private Map<String, String> breadthFirstParents(String start, String destination) {
+        Map<String, String> parents = new LinkedHashMap<>();
+        Deque<String> queue = new ArrayDeque<>();
+        parents.put(start, null);
+        queue.add(start);
+        while (!queue.isEmpty()) {
+            String current = queue.remove();
+            if (current.equals(destination)) {
+                break;
+            }
+            for (String neighbor : locations.get(current).roads.keySet()) {
+                if (!parents.containsKey(neighbor)) {
+                    parents.put(neighbor, current);
+                    queue.add(neighbor);
+                }
+            }
+        }
+        return parents;
+    }
+
     private List<String> displayNames(Iterable<String> keys) {
         List<String> names = new ArrayList<>();
         for (String key : keys) {
