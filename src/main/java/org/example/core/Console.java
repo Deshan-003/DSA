@@ -56,6 +56,28 @@ public final class Console {
         }
     }
 
+    public int[] integers(int size) {
+        int[] values = new int[size];
+        int count = 0;
+        while (count < size) {
+            String[] tokens = text("Enter " + (size - count) + " remaining integers (space-separated): ")
+                    .split("\\s+");
+            if (tokens.length > size - count) {
+                output.println("Too many values on that line. Try again.");
+                continue;
+            }
+            try {
+                for (int i = 0; i < tokens.length; i++) {
+                    values[count + i] = Integer.parseInt(tokens[i]);
+                }
+                count += tokens.length;
+            } catch (NumberFormatException invalid) {
+                output.println("Use whole numbers in the 32-bit integer range. Try the line again.");
+            }
+        }
+        return values;
+    }
+
     private String line(String prompt) {
         output.print(prompt);
         if (!input.hasNextLine()) {
