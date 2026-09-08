@@ -99,8 +99,40 @@ public final class BinarySearchTree<T extends Comparable<? super T>> {
         return size;
     }
 
+    /** Height in nodes. The empty tree has height 0. */
+    public int height() {
+        if (root == null) {
+            return 0;
+        }
+        Deque<Node<T>> level = new ArrayDeque<>();
+        level.add(root);
+        int height = 0;
+        while (!level.isEmpty()) {
+            int count = level.size();
+            for (int i = 0; i < count; i++) {
+                Node<T> node = level.remove();
+                if (node.left != null) {
+                    level.add(node.left);
+                }
+                if (node.right != null) {
+                    level.add(node.right);
+                }
+            }
+            height++;
+        }
+        return height;
+    }
+
     public List<T> inOrder() {
         return traverse(Order.IN);
+    }
+
+    public List<T> preOrder() {
+        return traverse(Order.PRE);
+    }
+
+    public List<T> postOrder() {
+        return traverse(Order.POST);
     }
 
     public T[] toArray(IntFunction<T[]> arrayFactory) {
