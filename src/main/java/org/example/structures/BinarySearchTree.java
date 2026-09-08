@@ -54,6 +54,47 @@ public final class BinarySearchTree<T extends Comparable<? super T>> {
         return false;
     }
 
+    public boolean remove(T value) {
+        Objects.requireNonNull(value);
+        Node<T> parent = null;
+        Node<T> current = root;
+        while (current != null) {
+            int comparison = value.compareTo(current.value);
+            if (comparison == 0) {
+                break;
+            }
+            parent = current;
+            current = comparison < 0 ? current.left : current.right;
+        }
+        if (current == null) {
+            return false;
+        }
+
+        if (current.left != null && current.right != null) {
+            // Replace with the smallest value from the right subtree, then unlink its node.
+            Node<T> successorParent = current;
+            Node<T> successor = current.right;
+            while (successor.left != null) {
+                successorParent = successor;
+                successor = successor.left;
+            }
+            current.value = successor.value;
+            parent = successorParent;
+            current = successor;
+        }
+
+        Node<T> replacement = current.left != null ? current.left : current.right;
+        if (parent == null) {
+            root = replacement;
+        } else if (parent.left == current) {
+            parent.left = replacement;
+        } else {
+            parent.right = replacement;
+        }
+        size--;
+        return true;
+    }
+
     public int size() {
         return size;
     }
