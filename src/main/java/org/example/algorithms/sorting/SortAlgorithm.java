@@ -1,8 +1,8 @@
 package org.example.algorithms.sorting;
 
 public enum SortAlgorithm {
-    BUBBLE("Bubble Sort", "O(n)", "O(n^2)", "O(n^2)", "O(1)");
-
+    BUBBLE("Bubble Sort", "O(n)", "O(n^2)", "O(n^2)", "O(1)"),
+    MERGE("Merge Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)");
 
 
     private final String label;
@@ -28,6 +28,7 @@ public enum SortAlgorithm {
     public void sort(int[] values) {
         switch (this) {
             case BUBBLE -> bubbleSort(values);
+            case MERGE -> mergeSort(values, new int[values.length], 0, values.length);
         }
     }
 
@@ -42,6 +43,26 @@ public enum SortAlgorithm {
             }
             if (!swapped) {
                 return;
+            }
+        }
+    }
+
+    private static void mergeSort(int[] values, int[] work, int from, int to) {
+        if (to - from < 2) {
+            return;
+        }
+        int middle = from + (to - from) / 2;
+        mergeSort(values, work, from, middle);
+        mergeSort(values, work, middle, to);
+
+        System.arraycopy(values, from, work, from, to - from);
+        int left = from;
+        int right = middle;
+        for (int i = from; i < to; i++) {
+            if (right == to || (left < middle && work[left] <= work[right])) {
+                values[i] = work[left++];
+            } else {
+                values[i] = work[right++];
             }
         }
     }
