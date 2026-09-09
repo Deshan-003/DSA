@@ -97,6 +97,25 @@ public final class CityGraph {
         return displayNames(breadthFirstParents(requireLocation(start), null).keySet());
     }
 
+    public List<String> depthFirst(String start) {
+        List<String> order = new ArrayList<>();
+        Set<String> visited = new HashSet<>();
+        Deque<String> stack = new ArrayDeque<>();
+        stack.push(requireLocation(start));
+        while (!stack.isEmpty()) {
+            String current = stack.pop();
+            if (visited.add(current)) {
+                order.add(current);
+                for (String neighbor : locations.get(current).roads.keySet()) {
+                    if (!visited.contains(neighbor)) {
+                        stack.push(neighbor);
+                    }
+                }
+            }
+        }
+        return displayNames(order);
+    }
+
     private Map<String, String> breadthFirstParents(String start, String destination) {
         Map<String, String> parents = new LinkedHashMap<>();
         Deque<String> queue = new ArrayDeque<>();
