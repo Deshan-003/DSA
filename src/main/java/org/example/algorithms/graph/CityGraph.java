@@ -116,6 +116,12 @@ public final class CityGraph {
         return displayNames(order);
     }
 
+    public List<String> fewestRoads(String first, String second) {
+        String from = requireLocation(first);
+        String to = requireLocation(second);
+        return buildRoute(breadthFirstParents(from, to), to);
+    }
+
     private Map<String, String> breadthFirstParents(String start, String destination) {
         Map<String, String> parents = new LinkedHashMap<>();
         Deque<String> queue = new ArrayDeque<>();
@@ -134,6 +140,17 @@ public final class CityGraph {
             }
         }
         return parents;
+    }
+
+    private List<String> buildRoute(Map<String, String> parents, String destination) {
+        if (!parents.containsKey(destination)) {
+            return List.of();
+        }
+        Deque<String> route = new ArrayDeque<>();
+        for (String location = destination; location != null; location = parents.get(location)) {
+            route.push(location);
+        }
+        return displayNames(route);
     }
 
     private List<String> displayNames(Iterable<String> keys) {
