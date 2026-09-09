@@ -122,6 +122,39 @@ public final class CityGraph {
         return buildRoute(breadthFirstParents(from, to), to);
     }
 
+    public Optional<WeightedRoute> lowestWeight(String first, String second) {
+        String from = requireLocation(first);
+        String to = requireLocation(second);
+        Map<String, String> parents = new HashMap<>();
+        Map<String, Long> best = new HashMap<>();
+        PriorityQueue<Candidate> pending = new PriorityQueue<>(
+                Comparator.comparingLong(Candidate::weight).thenComparing(Candidate::key));
+        parents.put(from, null);
+        best.put(from, 0L);
+        pending.add(new Candidate(from, 0));
+
+        while (!pending.isEmpty()) {
+            Candidate current = pending.remove();
+            // A later relaxation can leave an older, more expensive entry in the queue.
+            if (current.weight() != best.get(current.key())) {
+                continue;
+            }
+            if (current.key().equals(to)) {
+                return Optional.of(new WeightedRoute(buildRoute(parents, to), current.weight()));
+            }
+            for (var edge : locations.get(current.key()).roads.entrySet()) {
+                String neighbor = edge.getKey();
+                long cost = current.weight() + edge.getValue();
+                if (cost < best.getOrDefault(neighbor, Long.MAX_VALUE)) {
+                    best.put(neighbor, cost);
+                    parents.put(neighbor, current.key());
+                    pending.add(new Candidate(neighbor, cost));
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
     private Map<String, String> breadthFirstParents(String start, String destination) {
         Map<String, String> parents = new LinkedHashMap<>();
         Deque<String> queue = new ArrayDeque<>();
