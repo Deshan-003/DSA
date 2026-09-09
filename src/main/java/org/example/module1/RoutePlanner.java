@@ -20,8 +20,11 @@ public final class RoutePlanner {
                     6. Breadth-first traversal
                     7. Depth-first traversal
                     8. List locations alphabetically (BST)
+                    9. Find route with fewest roads (BFS)
+                    10. Find route with lowest total weight (Dijkstra)
+                    11. Load sample city
                     0. Back
-                    """, 0, 8);
+                    """, 0, 11);
             try {
                 switch (choice) {
                     case 0 -> { return; }
@@ -35,6 +38,9 @@ public final class RoutePlanner {
                     case 6 -> showTraversal(console, true);
                     case 7 -> showTraversal(console, false);
                     case 8 -> console.out().println("Alphabetical locations: " + graph.alphabeticalLocations());
+                    case 9 -> showRoute(console, false);
+                    case 10 -> showRoute(console, true);
+                    case 11 -> loadSample(console);
                     default -> throw new AssertionError("Unreachable menu choice");
                 }
             } catch (IllegalArgumentException invalid) {
@@ -75,4 +81,38 @@ public final class RoutePlanner {
         console.out().printf("%s: %s%n", breadthFirst ? "BFS" : "DFS", String.join(" -> ", order));
     }
 
+    private void showRoute(Console console, boolean weighted) {
+        String from = console.text("Starting location: ");
+        String to = console.text("Destination: ");
+        if (weighted) {
+            var route = graph.lowestWeight(from, to);
+            if (route.isPresent()) {
+                var found = route.get();
+                console.out().printf("Lowest-weight route: %s (total weight %d)%n",
+                        String.join(" -> ", found.locations()), found.totalWeight());
+                return;
+            }
+        } else {
+            List<String> route = graph.fewestRoads(from, to);
+            if (!route.isEmpty()) {
+                console.out().printf("Fewest-road route: %s (%d roads)%n",
+                        String.join(" -> ", route), route.size() - 1);
+                return;
+            }
+        }
+        console.out().println("No route connects those locations.");
+    }
+
+    private void loadSample(Console console) {
+        for (String name : List.of("City Hall", "Hospital", "Park", "School", "Market", "Airport")) {
+            graph.addLocation(name);
+        }
+        graph.addRoad("City Hall", "Hospital", 2);
+        graph.addRoad("City Hall", "Park", 5);
+        graph.addRoad("Hospital", "School", 2);
+        graph.addRoad("School", "Market", 2);
+        graph.addRoad("Park", "Market", 5);
+        graph.addRoad("Market", "Airport", 3);
+        console.out().println("Sample locations and roads loaded. Existing entries were kept.");
+    }
 }
