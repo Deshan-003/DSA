@@ -25,6 +25,35 @@ public final class Measurements {
         return new SortResult(values, elapsed);
     }
 
+    public static Statistics benchmarkSearch(IntSupplier search) {
+        return benchmark(() -> {
+            long start = System.nanoTime();
+            int index = search.getAsInt();
+            long elapsed = System.nanoTime() - start;
+            lastIndex = index;
+            return elapsed;
+        });
+    }
+
+    public static Statistics benchmarkSort(SortAlgorithm algorithm, int[] original) {
+        return benchmark(() -> sort(algorithm, original).nanoseconds());
+    }
+
+    private static Statistics benchmark(LongSupplier operation) {
+        for (int i = 0; i < WARMUPS; i++) {
+            operation.getAsLong();
+        }
+
+        long[] samples = new long[TRIALS];
+        double total = 0;
+        for (int i = 0; i < samples.length; i++) {
+            samples[i] = operation.getAsLong();
+            total += samples[i];
+        }
+        Arrays.sort(samples);
+        return new Statistics(total / samples.length, samples[samples.length / 2], samples[0]);
+    }
+
     public record SortResult(int[] values, long nanoseconds) {}
     public record Statistics(double average, long median, long minimum) {}
 }
