@@ -1,33 +1,13 @@
 package Module2;
 
-import java.util.*;
+import org.example.core.Console;
+import org.example.module2.DataSorter;
 
-public class TestInput {
+/** Compatibility entry point for launching the sorter directly. */
+public final class TestInput {
+    private TestInput() {}
 
     public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-        int[] numbers;
-
-        System.out.println("1. Enter Numbers");
-        System.out.println("2. Generate Random Numbers");
-
-        System.out.print("Choose option: ");
-        int choice = sc.nextInt();
-
-        if(choice == 1) {
-            numbers = DataInput.manualInput(sc);
-        }
-        else {
-            numbers = DataInput.randomInput(sc);
-        }
-
-
-        SortComparison.showResults(numbers);
-
-
-        for(int num : numbers) {
-            System.out.print(num + " ");
-        }
+        Console.launch(System.in, System.out, DataSorter::run);
     }
 }
